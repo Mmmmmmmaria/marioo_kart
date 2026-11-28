@@ -1,4 +1,4 @@
-# marioo_kart
+# jeu_de_course
 
 from model.terrain import TERRAINS, Terrain
 from model.tile import Tile
@@ -19,8 +19,6 @@ class Circuit:
         self.positions_depart = positions_depart  # {joueur: (x, y, cap)}
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
-
-
 
 
     def get_tile(self, col: int, row: int) -> Tile | None:
@@ -65,7 +63,6 @@ class Circuit:
     """
 
     def terrain_en(self, px: float, py: float) -> Terrain:
-        """[AJOUT] Terrain au point donné ; l'extérieur de la carte est du Vide."""
         tile = self.get_tile_at_pixel(px, py)
         return tile.terrain if tile else TERRAINS["V"]
     """
