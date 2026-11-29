@@ -1,8 +1,8 @@
-""""
-# marioo_kart
+"""
+# jeu_de_course
 
 Format JSON : "terrain" et "blocs" sont deux listes de chaînes de même taille
-Terrain : R route, G herbe, D terre, S sable, I glace, V vide
+Terrain : R route, G herbe, D terre,  I glace, V vide
 Blocs : . aucun, 1/2 départ, a-z points de passage, L arrivée, B boost
 """
 import glob
