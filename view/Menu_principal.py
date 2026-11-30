@@ -1,11 +1,6 @@
-# jeu_de_course
-
-
 import pygame
 
-from constants import (
-    WINDOW_WIDTH,
-    WINDOW_HEIGHT,
+from constants import (WINDOW_WIDTH,WINDOW_HEIGHT,
     COLOR_BG,
     COLOR_TEXT,
     COLOR_ACCENT,
@@ -19,12 +14,14 @@ comandes '''
 class MenuPrincipal:
     
     #constructeur :
-    '''le constructeur de la classe crée la variabe options qui permet au
-joueur de choisir de jouer ou de quitter le jeu, ce choix est ensuite stocké
-dans selected_index, on choisi egalement la tailles et la police des
-differentes ecritures du menu'''
+    
     def __init__(self):
-        
+        '''le constructeur de la classe crée la variabe options qui permet au
+        joueur de choisir de jouer ou de quitter le jeu, ce choix est ensuite
+        stocké dans selected_index, on choisi egalement la tailles et la police
+        des differentes ecritures du menu'''
+
+    
         self.options = ["JOUER", "QUITTER"]
         self.selected_index = 0
 
@@ -33,16 +30,16 @@ differentes ecritures du menu'''
         self.info_font = pygame.font.SysFont("Arial", 20)
 
     #Gèrer les déplacements et la sélection dans le menu 
-'''La fonction Navigation récupère les touches du clavier appuiyé afin que
-le joueur puisse naviguer dans les choix du menu:
 
-Flèche haut : remonter dans les choix
-Flèche bas : descendre dans les choix
-Entrée : sélectionner le choix
+    def Navigation(self,event):
+        '''La fonction Navigation récupère les touches du clavier appuiyé
+        afin que le joueur puisse naviguer dans les choix du menu:
 
-elle renvoie ensuite "play" ou "quit" selon le choix'''
+        Flèche haut : remonter dans les choix
+        Flèche bas : descendre dans les choix
+        Entrée : sélectionner le choix
 
-    def Navigation(self, event):
+        elle renvoie ensuite "play" ou "quit" selon le choix'''
 
 
         if event.type != pygame.KEYDOWN:
@@ -68,17 +65,17 @@ elle renvoie ensuite "play" ou "quit" selon le choix'''
         return None
     
 #Dessiner le menu principal sur la fenêtre du jeu :
-    ''''cette fonction va afficher tous les éléments du menu tel que:
- Le fond, le titre, le sous-titre, les deux boutons, les instructions
-
- et ca en creeant la variable qui va contenir le texte+ la couleur du text en
- image avec "render" , puis en
- determinant la position dans la fenetre du menu avec "get_rect" et enfin en
- le dessinant avec "blit" '''
     
-    def Affichage(self, screen):
-        
+    def Affichage(self,screen):
+    
+        ''''cette fonction va afficher tous les éléments du menu tel que:
+        Le fond, le titre, le sous-titre, les deux boutons, les instructions
 
+        et ca en creeant la variable qui va contenir le texte+ la couleur du
+        text en image avec "render" , puis en determinant la position dans
+        la fenetre du menu avec "get_rect" et enfin en le dessinant avec "blit"
+        '''
+    
         screen.fill(COLOR_BG)
 
         # Titre du jeu :

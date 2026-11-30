@@ -1,4 +1,3 @@
-# jeu_de_course
 
 import pygame
 
@@ -19,17 +18,20 @@ joueur decide d'interompre le jeu'''
 class MenuPause:
 
     #Constructeur
-    '''le constructeur de la classe crée la variabe options qui permet au
-joueur de choisir de reprendre le jeu, de le quitter ou d'aller vers le menu
-principal, ce choix est ensuite stocké
-dans selected_index, on choisi egalement la tailles et la police des
-differentes ecritures du menu'''
 
     def __init__(self):
-        self.options = ["REPRENDRE","MENU PRINCIPAL","QUITTER"]
+        '''le constructeur de la classe crée la variabe options qui permet au
+        joueur de choisir de reprendre le jeu, de le quitter ou d'aller vers
+        le menu principal, ce choix est ensuite stocké
+        dans selected_index, on choisi egalement la tailles et la police des
+        differentes ecritures du menu'''
 
+        #les choix du menu
+        self.options = ["REPRENDRE","MENU PRINCIPAL","QUITTER"]
+        #le choix selectionné
         self.selected_index = 0
 
+        #Police et taille des texts du menu  :
         self.title_font = pygame.font.SysFont("Arial", 48, bold=True)
 
         self.option_font = pygame.font.SysFont("Arial", 27)
@@ -38,16 +40,16 @@ differentes ecritures du menu'''
 
     def Navigation(self, event):
         
-'''La fonction Navigation récupère les touches du clavier appuiyé afin que
-le joueur puisse naviguer dans les choix du menu
-(reprendre la course, menu principal, quitter):
+        '''La fonction Navigation récupère les touches du clavier appuiyé
+        afin que le joueur puisse naviguer dans les choix du menu
+        (reprendre la course, menu principal, quitter):
 
-Flèche haut : remonter dans les choix
-Flèche bas : descendre dans les choix
-Entrée : sélectionner le choix
-Escape : reprendre la course
+        Flèche haut : remonter dans les choix
+        Flèche bas : descendre dans les choix
+        Entrée : sélectionner le choix
+        Escape : reprendre la course
 
-elle renvoie ensuite "play" ou "quit" selon le choix'''
+        elle renvoie ensuite "play" ou "quit" selon le choix'''
 
         if event.type != pygame.KEYDOWN:
             return None
@@ -79,9 +81,9 @@ elle renvoie ensuite "play" ou "quit" selon le choix'''
 
     def Affichage(self, screen):
         '''cette fonction affiche le menu pause au-dessus de la course,
-    et cela en créeant un fond noir semi-transparent afin que la course
-    reste visible derrière le menu mais assombrie
-    '''
+        et cela en créeant un fond noir semi-transparent afin que la course
+        reste visible derrière le menu mais assombrie '''
+        
         overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT),pygame.SRCALPHA)
         #création du fond noir semi-transparent :
         overlay.fill((0, 0, 0, 180))
