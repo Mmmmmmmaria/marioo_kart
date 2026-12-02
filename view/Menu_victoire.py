@@ -144,7 +144,8 @@ class MenuVictoire:
         #instructions pour le joueur :
         
         instructions = self.info_font.render(
-            "Fleches -> naviguer / Entree -> valider",True,COLOR_TEXT)
+            "Utilisez les fleches pour naviguer et la touche ENTREE pour valider",
+            True,COLOR_TEXT)
         # position
         instructions_rect = instructions.get_rect(center=(WINDOW_WIDTH // 2
             ,WINDOW_HEIGHT - 65))

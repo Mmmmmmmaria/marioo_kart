@@ -5,6 +5,7 @@ from constants import WINDOW_WIDTH, WINDOW_HEIGHT, FPS
 from view.Menu_principal import MenuPrincipal
 from view.Menu_pause import MenuPause
 from view.Menu_victoire import MenuVictoire
+from view.Information import Information
 
 pygame.init()
 
@@ -16,6 +17,7 @@ clock = pygame.time.Clock()
 menu_principal = MenuPrincipal()
 menu_pause = MenuPause()
 menu_victoire = MenuVictoire("Joueur 1")
+information=Information()
 
 #menu actuel
 menu_actuel = "victoire"
@@ -40,6 +42,9 @@ while running:
 
                 elif choix == "play":
                     menu_actuel = "pause"
+                    
+                elif choix == "info":
+                    menu_actuel = "information"                
 
             elif menu_actuel == "pause":
 
@@ -50,9 +55,9 @@ while running:
 
                 elif choix == "menu":
                     menu_actuel = "principal"
-
+                    
                 elif choix == "quit":
-                    running = False
+                    running = False                    
 
             elif menu_actuel == "victoire":
 
@@ -66,7 +71,15 @@ while running:
 
                 elif choix == "replay":
                     menu_actuel = "pause"
+                    
+            elif menu_actuel == "information":
+            
+                choix = information.Navigation(event)
 
+                if choix == "menu":
+                    menu_actuel = "principal"
+
+                    
     # Affichage du menu:
     if menu_actuel == "principal":
         menu_principal.Affichage(screen)
@@ -76,7 +89,10 @@ while running:
 
     elif menu_actuel == "victoire":
         menu_victoire.Affichage(screen)
-
+        
+    elif menu_actuel == "information":
+        information.Affichage(screen)
+        
     pygame.display.flip()
 
     clock.tick(FPS)

@@ -21,10 +21,11 @@ class MenuPrincipal:
         stocké dans selected_index, on choisi egalement la tailles et la police
         des differentes ecritures du menu'''
 
-    
-        self.options = ["JOUER", "QUITTER"]
+        #options du menu
+        self.options = ["JOUER", "QUITTER" , "INFORMATION"]
+        #option selectionné
         self.selected_index = 0
-
+        #police et taille des different texte
         self.title_font = pygame.font.SysFont("Arial", 58, bold=True)
         self.option_font = pygame.font.SysFont("Arial", 30)
         self.info_font = pygame.font.SysFont("Arial", 20)
@@ -61,6 +62,9 @@ class MenuPrincipal:
             elif self.selected_index == 1:
                 #quitter
                 return "quit"
+            elif self.selected_index == 2:
+                #aller au tuto
+                return "info"
 
         return None
     
@@ -68,7 +72,7 @@ class MenuPrincipal:
     
     def Affichage(self,screen):
     
-        ''''cette fonction va afficher tous les éléments du menu tel que:
+        '''cette fonction va afficher tous les éléments du menu tel que:
         Le fond, le titre, le sous-titre, les deux boutons, les instructions
 
         et ca en creeant la variable qui va contenir le texte+ la couleur du
@@ -90,12 +94,12 @@ class MenuPrincipal:
 
         #sous-titre :
 
-        
+        #création du texte en image graphique :
         subtitle = self.info_font.render("Bienvenue dans la course !",True,
                                          COLOR_TEXT)
-
+        #position dans la fenetre avec "get_rect":
         subtitle_rect = subtitle.get_rect(center=(WINDOW_WIDTH // 2, 245))
-
+        #on dessine ce titre avec "blit"
         screen.blit(subtitle, subtitle_rect)
         
 
@@ -116,7 +120,8 @@ class MenuPrincipal:
             pygame.draw.rect(screen,COLOR_PANEL,rect,border_radius=10)
             
             #Afficher la bordure du bouton
-            #(quand le bouton est sélectionné sa bordure est plus epaisse)
+            #(quand le bouton est sélectionné sa bordure est plus epaisse et a
+            #une autre couleur)
             pygame.draw.rect(screen,COLOR_ACCENT if i == self.selected_index
                 else COLOR_PANEL_BORDER,rect,
                 3 if i == self.selected_index else 2,border_radius=10)
@@ -130,17 +135,18 @@ class MenuPrincipal:
 
             #centrer le texte dans le bouton
             text_rect = text.get_rect(center=rect.center)
-            #Affciage
+            #Affciage(dessin)
             screen.blit(text, text_rect)
             
 
         # Instructions :
-        
-        instructions = self.info_font.render(
-            "Utilisez les fleches pour naviguer et ENTREE pour valider",True,
-            COLOR_TEXT)
 
+        #creation de l'image graphique du texte         
+        instructions = self.info_font.render(
+            "Utilisez les fleches pour naviguer et la touche ENTREE pour valider",
+            True,COLOR_TEXT)
+        #Determiner l'emplacement de cette image
         instructions_rect = instructions.get_rect(
             center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT - 70))
-
+        #dessinr l'image
         screen.blit(instructions, instructions_rect)

@@ -133,7 +133,7 @@ class MenuPause:
         # Instructions pour l'utilisateur:
         
         instructions = self.info_font.render(
-            "Fleches -> naviguer / Entree -> valider / Echap -> reprendre",
+            "Utilisez les fleches pour naviguer, la touche ENTREE pour valider et ECHAP pour reprendre",
             True,COLOR_TEXT)
 
         instructions_rect = instructions.get_rect(
