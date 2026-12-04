@@ -12,7 +12,7 @@ Ce jeu permet à deux joueurs de conduire leur voiture simultanément à l'aide 
 - Contrôle des deux joueurs au clavier
 - Menu principal/ Menu pause/ Menu victoire/ menu information
 - Sélection du circuit
-- Utilisation des objets durant la course
+- Sélection de la voiture (couleur)
 - Affichage des informations durant la course
 
 ## Commandes du jeu :
@@ -52,4 +52,5 @@ Touche ENTREE : Utiliser un objet
 -  Développement du bonus : personnalisation visuelle et physique des voitures
 -  Débogage : comprendre et résoudre les messages d’erreur
 -  Documentation : pour rédiger certains commentaires et docstrings
+-  Aide pendant l'intégration du travail réalisé (les branche) par les différents membres du groupe (repérer les incohérences, identifier les problèmes)
 
