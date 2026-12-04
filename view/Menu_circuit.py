@@ -10,10 +10,12 @@ class MenuCircuit:
     def __init__(self, circuits, catalogue_voitures):
         self.circuits = circuits
         self.catalogue_voitures = catalogue_voitures
-
+    
         self.selected_index = 0
         self.etape = "circuit"
-
+        
+        self.circuit_choisi = 0
+        
         self.voiture_j1 = 0
         self.voiture_j2 = 1
 
@@ -37,6 +39,7 @@ class MenuCircuit:
                 self.selected_index = (self.selected_index + 1) % len(self.circuits)
 
             elif event.key == pygame.K_RETURN:
+                self.circuit_choisi = self.selected_index
                 self.etape = "voiture_j1"
                 self.selected_index = self.voiture_j1
 
