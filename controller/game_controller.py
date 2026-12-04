@@ -102,8 +102,7 @@ class GameController:
 
             elif choix == "start":
 
-                self.model.indice_circuit = self.menu_circuit.selected_index \
-                    if self.menu_circuit.etape == "circuit" else self.model.indice_circuit
+                self.model.indice_circuit = self.menu_circuit.circuit_choisi
 
                 self.model.choix_voitures[0] = self.menu_circuit.voiture_j1
                 self.model.choix_voitures[1] = self.menu_circuit.voiture_j2
@@ -131,6 +130,9 @@ class GameController:
         elif self.model.state == GameState.PAUSE:
             self.view.draw(self.model)
             self.menu_pause.Affichage(self.screen)
+            
+        elif self.model.state == GameState.SELECTION_CIRCUIT:
+            self.menu_circuit.Affichage(self.screen)
 
         elif self.model.state == GameState.FIN:
             if self.model.course is not None:
