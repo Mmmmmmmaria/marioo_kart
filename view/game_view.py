@@ -17,7 +17,7 @@ class GameView:
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU:
             self._draw_menu(model)
-        elif model.state == GameState.RACING:
+        elif model.state in (GameState.RACING, GameState.PAUSE):
             self._draw_racing(model)
         pygame.display.flip()
 
@@ -50,7 +50,7 @@ class GameView:
 
             for col_idx, tile in enumerate(row):
 
-                rect = pygame.Rect(col_idx * TILE_SIZE, row_idx * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+                rect = pygame.Rect(col_idx * TILE_SIZE,row_idx * TILE_SIZE,TILE_SIZE,TILE_SIZE)
                 
                 #Affichage de chaque case avec la couleur de son terrain
                 pygame.draw.rect(self.screen,tile.terrain.couleur,rect)
