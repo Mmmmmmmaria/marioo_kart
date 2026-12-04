@@ -1,4 +1,4 @@
-# jeu_de_course
+
 from model.terrain import Terrain
 
 class Tile:
