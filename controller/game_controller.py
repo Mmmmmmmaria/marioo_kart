@@ -10,7 +10,8 @@ from view.Menu_principal import MenuPrincipal
 from view.Menu_pause import MenuPause
 from view.Menu_victoire import MenuVictoire
 from view.Information import Information
-
+from view.Menu_circuit import MenuCircuit
+from model.car import CATALOGUE_VOITURES
 
 class GameController:
 
