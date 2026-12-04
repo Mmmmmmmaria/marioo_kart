@@ -1,4 +1,4 @@
-# jeu_de_course
+
 """gère la progression des joueurs, les tours, les points de passage et le vainqueur"""
 from dataclasses import dataclass, field #pour simplifier la création d'une classe de données __init__
 
