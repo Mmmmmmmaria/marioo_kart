@@ -16,7 +16,19 @@ FORCE_BLOC_BOOST = 3.0
 class GameState:
     MENU = "menu"
     RACING = "racing"
+    FIN = "fin"
+    PAUSE = "pause"
+    VICTORY = "victory"
+    SELECTION_CIRCUIT = "selection_circuit"
+    INFORMATION = "information"
 
+# Couleurs des menus
+
+COLOR_BUTTON = (40, 40, 70)
+COLOR_BUTTON_HOVER = (70, 70, 110)
+
+COLOR_PLAYER1 = (255, 60, 60)
+COLOR_PLAYER2 = (60, 120, 255)
 
 # --- Couleurs UI ---
 COLOR_BG = (15, 15, 25)
