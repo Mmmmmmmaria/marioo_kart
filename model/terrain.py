@@ -32,7 +32,7 @@ class Dirt(Terrain):
     def __init__(self):
         super().__init__(0.35, 0.6, 0.98) 
         self.code = "D"
-        self.couleur = (115, 70, 40)   
+        self.couleur = (150, 100, 60)   
 
 class Ice(Terrain):
     """ Terrain de type glace."""
