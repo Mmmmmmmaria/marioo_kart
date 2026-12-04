@@ -43,3 +43,13 @@ Touche ENTREE : Utiliser un objet
 
 - Aide à répartir les différentes tâches entre les membres du groupe afin d'organiser le travail
 - Faciliter la compréhension de certaines parties du code déjà fournies dans le projet initial
+- Pour créer les différents blocs sans répéter le même code, j’ai demandé conseil à l’IA. Elle m’a proposé d’utiliser l’héritage
+- Ensuite, elle m’a expliqué comment utiliser le polymorphisme pour donner un comportement différent à chaque bloc
+- Je lui ai demandé comment mieux organiser les classes Circuit et Course. Elle m’a conseillé de séparer leurs rôles
+- Compréhension du projet : l’ensemble du projet et les programmes déjà fourni
+-  Identifier les notions du cours nécessaires
+-  Amélioration du code : notamment le comportement physique des voitures
+-  Développement du bonus : personnalisation visuelle et physique des voitures
+-  Débogage : comprendre et résoudre les messages d’erreur
+-  Documentation : pour rédiger certains commentaires et docstrings
+
