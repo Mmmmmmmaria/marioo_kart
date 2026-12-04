@@ -19,7 +19,7 @@ class GameView:
             self._draw_menu(model)
         elif model.state in (GameState.RACING, GameState.PAUSE):
             self._draw_racing(model)
-        pygame.display.flip()
+        
 
     def _draw_menu(self, model: GameModel) -> None:
         cx = WINDOW_WIDTH // 2
