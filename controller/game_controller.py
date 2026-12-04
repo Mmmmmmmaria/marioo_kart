@@ -52,6 +52,7 @@ class GameController:
             choix = self.menu_principal.Navigation(event)
 
             if choix == "play":
+                self.model.reinitialiser_choix_voitures()
                 self.menu_circuit.etape = "circuit"
                 self.menu_circuit.selected_index = 0
                 self.model.state = GameState.SELECTION_CIRCUIT
@@ -79,6 +80,7 @@ class GameController:
 
         elif state == GameState.FIN:
             choix = self.menu_victoire.Navigation(event)
+            
             if choix == "replay":
                 self.model.load_circuit()
                 self.model.state = GameState.RACING
