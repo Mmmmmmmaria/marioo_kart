@@ -1,4 +1,4 @@
-# jeu_de_course
+
 from abc import ABC, abstractmethod #ABC permet de créer une classe abstraite (Bloc) /abstractmethod permet de déclarer une méthode obligatoire que les classes filles doivent implementer et l'adapter permet de rendre notre code plus organiser
 from constants import FORCE_BLOC_BOOST, TILE_SIZE #force appliquée à la voiture lorsqu'elle passe sur un boost/  taille d'une case du circuit en pixels
 
