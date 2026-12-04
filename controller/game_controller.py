@@ -1,12 +1,13 @@
 import pygame
 import sys
-from constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, FPS,
-    GameState
-)
+from constants import (WINDOW_WIDTH, WINDOW_HEIGHT, FPS,GameState)
 from model.game_model import GameModel
 from view.game_view import GameView
 from controller.input_handler import InputHandler
+from view.Menu_principal import MenuPrincipal
+from view.Menu_pause import MenuPause
+from view.Menu_victoire import MenuVictoire
+from view.Information import Information
 
 
 class GameController:
@@ -18,6 +19,10 @@ class GameController:
         self.view = GameView(self.screen)
         self.input_handler = InputHandler()
         self.running = True
+        self.menu_principal = MenuPrincipal()
+        self.menu_pause = MenuPause()
+        self.menu_victoire = MenuVictoire()
+        self.menu_information = Information()
 
     def run(self) -> None:
         while self.running:
