@@ -21,10 +21,11 @@ class GameController:
 
     def run(self) -> None:
         while self.running:
+            dt = self.clock.tick(FPS) / 1000
+
             self.handle_events()
-            self.update()
+            self.update(dt)
             self.render()
-            self.clock.tick(FPS)
 
     def handle_events(self) -> None:
         for event in pygame.event.get():
@@ -48,19 +49,19 @@ class GameController:
         elif key == pygame.K_ESCAPE:
             self.quit()
 
-    def update(self) -> None:
+    def update(self, dt: float) -> None:
+
         if self.model.state != GameState.RACING:
             return
 
-        p1_input = self.input_handler.get_inputs()
-        car = self.model.car
-        self.apply_input(car, p1_input)
-        self.model.update()
+        inputs = self.input_handler.get_inputs()
 
+        self.model.update(inputs["player1"], inputs["player2"],dt)
+'''
     def apply_input(self, car, player_input) -> None:
         if player_input['accelerate']:
             car.accelerate()
-
+'''
     def render(self) -> None:
         self.view.draw(self.model)
 
