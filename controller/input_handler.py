@@ -30,19 +30,19 @@ class InputHandler:
         keys = pygame.key.get_pressed()
 
         player1 = {
-            "accelerate": keys[pygame.K_z] or keys[pygame.K_w],
-            "brake": keys[pygame.K_s],
-            "left": keys[pygame.K_a] or keys[pygame.K_q],
-            "right": keys[pygame.K_d],
-            "use_item": keys[pygame.K_SPACE]
+            "accelerer": keys[pygame.K_z] or keys[pygame.K_w],
+            "freiner": keys[pygame.K_s],
+            "gauche": keys[pygame.K_a] or keys[pygame.K_q],
+            "droite": keys[pygame.K_d],
+            "utiliser_objet": keys[pygame.K_SPACE]
         }
 
         player2 = {
-            "accelerate": keys[pygame.K_UP],
-            "brake": keys[pygame.K_DOWN],
-            "left": keys[pygame.K_LEFT],
-            "right": keys[pygame.K_RIGHT],
-            "use_item": keys[pygame.K_RETURN]
+            "accelerer": keys[pygame.K_UP],
+            "freiner": keys[pygame.K_DOWN],
+            "gauche": keys[pygame.K_LEFT],
+            "droite": keys[pygame.K_RIGHT],
+            "utiliser_objet": keys[pygame.K_RETURN]
         }
 
         return {
