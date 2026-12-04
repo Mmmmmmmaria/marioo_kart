@@ -53,8 +53,7 @@ class GameController:
 
             if choix == "play":
                 self.model.reinitialiser_choix_voitures()
-                self.menu_circuit.etape = "circuit"
-                self.menu_circuit.selected_index = 0
+                self.menu_circuit.commencer()
                 self.model.state = GameState.SELECTION_CIRCUIT
             elif choix == "info":
                 self.menu_information.selected_index = 0
