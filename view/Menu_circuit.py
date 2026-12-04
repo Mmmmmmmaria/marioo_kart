@@ -74,8 +74,16 @@ class MenuCircuit:
             if event.key == pygame.K_LEFT or event.key == pygame.K_UP:
                 self.selected_index = (self.selected_index - 1) % len(self.catalogue_voitures)
 
+                # Empêcher de choisir la voiture du joueur 1
+                if self.selected_index == self.voiture_j1:
+                    self.selected_index = (self.selected_index - 1) % len(self.catalogue_voitures)
+
             elif event.key == pygame.K_RIGHT or event.key == pygame.K_DOWN:
                 self.selected_index = (self.selected_index + 1) % len(self.catalogue_voitures)
+
+                # Empêcher de choisir la voiture du joueur 1
+                if self.selected_index == self.voiture_j1:
+                    self.selected_index = (self.selected_index + 1) % len(self.catalogue_voitures)
 
             elif event.key == pygame.K_RETURN:
                 self.voiture_j2 = self.selected_index
