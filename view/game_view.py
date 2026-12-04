@@ -50,7 +50,7 @@ class GameView:
 
             for col_idx, tile in enumerate(row):
 
-                rect = pygame.Rect(col_idx * TILE_SIZE, row_idx * TILE_SIZE, TILE_SIZE, TILE_SIZE))
+                rect = pygame.Rect(col_idx * TILE_SIZE, row_idx * TILE_SIZE, TILE_SIZE, TILE_SIZE)
                 
                 #Affichage de chaque case avec la couleur de son terrain
                 pygame.draw.rect(self.screen,tile.terrain.couleur,rect)
