@@ -141,5 +141,14 @@ class GameView:
         secondes = course.ecoule % 60
         self._texte(f"{minutes:02d}:{secondes:05.2f}", self.font, COLOR_ACCENT,
                     centre=(LARGEUR_CARTE // 2, cy))
+    def _draw_compte_a_rebours(self, model: GameModel) -> None:
+        if model.state != GameState.RACING:
+            return
+        centre = (LARGEUR_CARTE // 2, HAUTEUR_CARTE // 2)
+        if model.compte_a_rebours > 0.0:
+            self._texte(str(math.ceil(model.compte_a_rebours)), self.grande_police,
+                        COLOR_ACCENT, centre=centre)
+        elif model.course.ecoule < 0.8:
+            self._texte("GO !", self.grande_police, COULEUR_OK, centre=centre)
 
     
