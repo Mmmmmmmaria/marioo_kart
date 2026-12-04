@@ -20,6 +20,7 @@ class GameController:
         self.clock = pygame.time.Clock()
 
         self.model = GameModel()
+        self.menu_circuit = MenuCircuit(self.model.circuits,CATALOGUE_VOITURES)
         self.view = GameView(self.screen)
         self.input_handler = InputHandler()
 
@@ -51,8 +52,9 @@ class GameController:
             choix = self.menu_principal.Navigation(event)
 
             if choix == "play":
-                self.model.load_circuit()
-                self.model.state = GameState.RACING
+                self.menu_circuit.etape = "circuit"
+                self.menu_circuit.selected_index = 0
+                self.model.state = GameState.SELECTION_CIRCUIT
             elif choix == "info":
                 self.menu_information.selected_index = 0
                 self.model.state = GameState.INFORMATION
@@ -90,6 +92,24 @@ class GameController:
             if event.key == pygame.K_ESCAPE:
                 self.menu_pause.selected_index = 0
                 self.model.state = GameState.PAUSE
+                
+        elif state == GameState.SELECTION_CIRCUIT:
+
+            choix = self.menu_circuit.Navigation(event)
+
+            if choix == "menu":
+                self.model.state = GameState.MENU
+
+            elif choix == "start":
+
+                self.model.indice_circuit = self.menu_circuit.selected_index \
+                    if self.menu_circuit.etape == "circuit" else self.model.indice_circuit
+
+                self.model.choix_voitures[0] = self.menu_circuit.voiture_j1
+                self.model.choix_voitures[1] = self.menu_circuit.voiture_j2
+
+                self.model.load_circuit()
+                self.model.state = GameState.RACING
 
     def update(self, dt):
         if self.model.state != GameState.RACING:
