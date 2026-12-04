@@ -1,4 +1,3 @@
-# jeu_de_course
 
 from model.terrain import TERRAINS, Terrain
 from model.tile import Tile
