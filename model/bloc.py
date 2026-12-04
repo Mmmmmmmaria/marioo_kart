@@ -74,7 +74,7 @@ class LigneArrivee(Bloc):
     """
 
     nature = "arrivee"
-    libelle = "F"
+    libelle = "F" # "L"
 
     def a_l_entree(self, car, course):
         """
