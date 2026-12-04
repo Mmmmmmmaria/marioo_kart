@@ -1,4 +1,4 @@
-# jeu_de_course
+
 from constants import DUREE_COMPTE_A_REBOURS, GameState
 from model.car import CATALOGUE_VOITURES, Car
 from model.physique_voiture import mettre_a_jour_voiture
