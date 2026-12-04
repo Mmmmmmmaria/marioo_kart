@@ -138,37 +138,37 @@ class GameController:
         )
 
     # Affichage selon l'état du jeu
-    def render(self):
+def render(self):
 
-        if self.model.state == GameState.MENU:
-            self.menu_principal.Affichage(self.screen)
+    if self.model.state == GameState.MENU:
+        self.menu_principal.Affichage(self.screen)
 
-        elif self.model.state == GameState.INFORMATION:
-            self.menu_information.Affichage(self.screen)
+    elif self.model.state == GameState.INFORMATION:
+        self.menu_information.Affichage(self.screen)
 
-        elif self.model.state == GameState.RACING:
-            self.view.draw(self.model)
-            return
+    elif self.model.state == GameState.RACING:
+        self.view.draw(self.model)
 
-        elif self.model.state == GameState.PAUSE:
-            # Afficher d'abord le circuit
-            self.view.draw(self.model)
+    elif self.model.state == GameState.PAUSE:
 
-            # Puis afficher le menu pause par-dessus
-            self.menu_pause.Affichage(self.screen)
+        # Afficher le jeu en arrière-plan
+        self.view.draw(self.model)
 
-        elif self.model.state == GameState.FIN:
+        # Afficher le menu pause par-dessus
+        self.menu_pause.Affichage(self.screen)
 
-            # Récupérer le numéro du joueur gagnant
-            if self.model.course is not None:
-                numero = self.model.course.vainqueur
+    elif self.model.state == GameState.FIN:
 
-                if numero is not None:
-                    self.menu_victoire.vainqueur = "Joueur " + str(numero)
+        if self.model.course is not None:
+            numero = self.model.course.vainqueur
 
-            self.menu_victoire.Affichage(self.screen)
+            if numero is not None:
+                self.menu_victoire.vainqueur = "Joueur " + str(numero)
 
-        pygame.display.flip()
+        self.menu_victoire.Affichage(self.screen)
+
+    # Actualiser l'écran une seule fois
+    pygame.display.flip()
 
     # Quitter le jeu
     def quit(self):
