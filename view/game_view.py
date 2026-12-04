@@ -41,14 +41,24 @@ class GameView:
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
     def _draw_racing(self, model: GameModel) -> None:
-
-        for row_idx, row in enumerate(model.circuit.grid):
-            for col_idx, tile in enumerate(row):
-                sprite = tile.get_sprite(TILE_SIZE)
-                self.screen.blit(
-                    sprite, (col_idx * TILE_SIZE, row_idx * TILE_SIZE))
-
+        #Vérifier que le circuit existe
         if model.circuit is None:
             return
-        surf, rect = model.car.get_rotated_sprite()
-        self.screen.blit(surf, rect)
+
+        #parcourir chaque case du circuit
+        for row_idx, row in enumerate(model.circuit.grid):
+
+            for col_idx, tile in enumerate(row):
+
+                rect = pygame.Rect(col_idx * TILE_SIZE, row_idx * TILE_SIZE, TILE_SIZE, TILE_SIZE))
+                
+                #Affichage de chaque case avec la couleur de son terrain
+                pygame.draw.rect(self.screen,tile.terrain.couleur,rect)
+
+                pygame.draw.rect(self.screen,COLOR_PANEL_BORDER,rect,1)
+
+        # Afficher les deux voitures
+        for car in model.voitures:
+
+            surf, rect = car.get_rotated_sprite()
+            self.screen.blit(surf, rect)
